@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "dupemod",
+  "version": "${version}",
+  "name": "DUPE Button",
+  "description": "Adds a DUPE button to the inventory screen that doubles the stacks in the 2x2 crafting grid. Server-authoritative.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.example.dupemod.DupeMod"],
+    "client": ["com.example.dupemod.client.DupeModClient"]
+  },
+  "mixins": [
+    { "config": "dupemod.client.mixins.json", "environment": "client" }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
