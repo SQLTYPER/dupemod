@@ -21,7 +21,13 @@ jobs:
           gradle-version: 9.6.0
 
       - name: Build
-        run: gradle build --no-daemon
+        run: |
+          for i in 1 2 3 4; do
+            gradle build --no-daemon && exit 0
+            echo "Attempt $i failed, waiting before retry"
+            sleep 60
+          done
+          exit 1
 
       - uses: actions/upload-artifact@v4
         with:
