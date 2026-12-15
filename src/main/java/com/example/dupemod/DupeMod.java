@@ -15,16 +15,13 @@ public class DupeMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        // Must be registered on both sides (this entrypoint runs on client and server).
-        PayloadTypeRegistry.playC2S().register(DupePayload.TYPE, DupePayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(DupePayload.TYPE, DupePayload.CODEC);
 
-        // Handlers run on the server thread. The server never trusts the client's view:
-        // it re-reads the crafting grid and inventory itself.
         ServerPlayNetworking.registerGlobalReceiver(DupePayload.TYPE, (payload, context) -> {
             ServerPlayer player = context.player();
             DupeLogic.Result result = DupeLogic.tryDupe(player);
             if (result != DupeLogic.Result.OK) {
-                player.displayClientMessage(Component.literal(result.message), true);
+                player.sendSystemMessage(Component.literal(result.message));
             }
         });
     }
