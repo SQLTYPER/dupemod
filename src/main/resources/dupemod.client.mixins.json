@@ -4,7 +4,8 @@
   "package": "com.example.dupemod.mixin.client",
   "compatibilityLevel": "JAVA_25",
   "client": [
-    "AbstractContainerScreenAccessor"
+    "AbstractContainerScreenAccessor",
+    "ScreenInvoker"
   ],
   "injectors": {
     "defaultRequire": 1
